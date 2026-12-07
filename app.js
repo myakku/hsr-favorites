@@ -80,7 +80,10 @@ function expressFormId(id) {
 }
 function belongs(character,type,id) {
   if (type==='elements') return character?.element === id;
-  if (type==='regions') return character?.region === id && (id !== 'express' || character.id === expressFormId(character.id));
+  if (type==='regions') {
+    const inRegion = character?.region === id || character?.extraRegions?.includes(id);
+    return inRegion && (id !== 'express' || character.id === expressFormId(character.id));
+  }
   return character?.path === id;
 }
 function characterName(character,language = lang) {
@@ -299,10 +302,10 @@ function drawPanel(index, art, icon) {
   ctx.fillStyle = '#132136';
   ctx.fillRect(start,layout.top,width,layout.height);
   const background = ctx.createLinearGradient(0,layout.top,0,layout.top+layout.height);
-  background.addColorStop(0,'#182b44');
-  background.addColorStop(.39,color);
-  background.addColorStop(1,'#102034');
-  ctx.globalAlpha = .46;
+  background.addColorStop(0,'#182b4475');
+  background.addColorStop(.20,color+'c4');
+  background.addColorStop(.39,color+'75');
+  background.addColorStop(1,'#10203475');
   ctx.fillStyle = background;
   ctx.fillRect(start,layout.top,width,layout.height);
   ctx.globalAlpha = 1;
