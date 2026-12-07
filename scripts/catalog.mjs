@@ -18,12 +18,12 @@ async function index(lang, name) {
 }
 
 const worlds = [
-  ['express','Звёздный экспресс','Astral Express','#8B6B50','1001','1001 1002 1003 1004 1213 1224 1414 1510 8001 8002 8003 8004 8005 8006 8007 8008 8009 8010'],
+  ['express','Звёздный экспресс','Astral Express','#8B6B50','1001','1001 1002 1003 1004 1510 8001 8002 8003 8004 8005 8006 8007 8008 8009 8010'],
   ['station','Станция «Герта»','Herta Space Station','#5D719D','1401','1008 1009 1013 1303 1401'],
   ['jarilo','Ярило-VI','Jarilo-VI','#6D8DA1','1101','1101 1102 1103 1104 1105 1106 1107 1108 1109 1110 1111'],
-  ['xianzhou','Альянс Сяньчжоу','Xianzhou Alliance','#468875','1204','1201 1202 1204 1205 1206 1207 1208 1209 1210 1211 1212 1214 1215 1217 1218 1220 1221 1222 1223 1225 1502 1507'],
+  ['xianzhou','Альянс Сяньчжоу','Xianzhou Alliance','#468875','1204','1201 1202 1204 1205 1206 1207 1208 1209 1210 1211 1212 1213 1214 1215 1217 1218 1220 1221 1222 1223 1225 1502 1507'],
   ['penacony','Пенакония','Penacony','#94765C','1309','1301 1309 1312 1313 1512'],
-  ['amphoreus','Амфореус','Amphoreus','#9A7259','1407','1402 1403 1404 1405 1406 1407 1408 1409 1410 1412 1413 1415'],
+  ['amphoreus','Амфореус','Amphoreus','#9A7259','1407','1402 1403 1404 1405 1406 1407 1408 1409 1410 1412 1413 1414 1415'],
   ['planarcadia','Двумерния','Planarcadia','#8C659D','1511','1501 1503 1504 1505 1511'],
   ['cosmos','Другие миры','Other Worlds','#736784','1005','1005 1006 1014 1015 1112 1203 1302 1304 1305 1306 1307 1308 1310 1314 1315 1317 1321 1506 1508 1509 1513']
 ];
@@ -48,6 +48,8 @@ for (const [region,,,,, ids] of worlds) {
     regions.set(id, region);
   }
 }
+const extraRegions = {1313:['express']};
+const combatOnly = new Set(['1224']);
 const assets = new Map();
 function asset(remote, local) {
   assets.set(local, remote);
@@ -66,8 +68,8 @@ const modes = {
 };
 const characters = Object.values(en).map(raw => {
   const {id,element,path,preview,icon} = raw;
-  const region = regions.get(id);
-  if (!region || !ru[id]?.name || !elementEn[element] || !pathEn[path]) throw new Error('Incomplete entry: ' + id);
+  const region = regions.get(id) ?? null;
+  if ((!region && !combatOnly.has(id)) || !ru[id]?.name || !elementEn[element] || !pathEn[path]) throw new Error('Incomplete entry: ' + id);
   const trailblazer = Number(id) >= 8001;
   const name = trailblazer ? (Number(id) % 2 ? ['Caelus','Келус'] : ['Stelle','Стелла']) : [raw.name,ru[id].name];
   const variant = trailblazer || id === '1001' || id === '1224';
@@ -78,6 +80,7 @@ const characters = Object.values(en).map(raw => {
   };
   return {
     id, element, path, region,
+    ...(extraRegions[id] ? {extraRegions:extraRegions[id]} : {}),
     en: name[0] + (variant ? ' · ' + pathEn[path].name : ''),
     ru: name[1] + (variant ? ' · ' + pathRu[path].name : ''),
     aliases: trailblazer ? ['Trailblazer','Первопроходец','Первопроходица'] : baseNames[id] ?? [],
