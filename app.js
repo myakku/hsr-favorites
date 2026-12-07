@@ -262,7 +262,7 @@ function drawPanelStars(index, x, width, color) {
     const depth = next() ** 1.65;
     const starY = layout.top + 13 + depth * (layout.height-26);
     const radius = 1 + next() * 1.5;
-    ctx.globalAlpha = (.18 + next() * .28) * (1-depth*.55);
+    ctx.globalAlpha = (.38 + next() * .34) * (1-depth*.52);
     ctx.beginPath();
     if (i%8===0) {
       const arm = radius*2.35;
@@ -290,9 +290,9 @@ function drawPanel(index, art, icon) {
   ctx.fillRect(start,layout.top,width,layout.height);
   const background = ctx.createLinearGradient(0,layout.top,0,layout.top+layout.height);
   background.addColorStop(0,'#182b44');
-  background.addColorStop(.54,color);
+  background.addColorStop(.39,color);
   background.addColorStop(1,'#102034');
-  ctx.globalAlpha = .31;
+  ctx.globalAlpha = .46;
   ctx.fillStyle = background;
   ctx.fillRect(start,layout.top,width,layout.height);
   ctx.globalAlpha = 1;
