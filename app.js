@@ -48,7 +48,8 @@ const activeByMode = Object.fromEntries(Object.entries(modes).map(([id,{panels}]
 let active = activeByMode[mode];
 const selection = Object.fromEntries(Object.entries(modes).flatMap(([type,{panels}])=>panels.map(([id,,,,starter])=>{
   const selected = Object.hasOwn(saved?.selection ?? {},id) ? saved.selection[id] : starter;
-  return [id,belongs(byId.get(selected),type,id) ? selected : null];
+  const displayId = type === 'regions' && id === 'express' ? expressFormId(selected) : selected;
+  return [id,belongs(byId.get(displayId),type,id) ? displayId : null];
 }))); 
 const adjustments = saved?.adjustments && typeof saved.adjustments === 'object' && !Array.isArray(saved.adjustments)
   ? saved.adjustments : {};
@@ -73,11 +74,20 @@ let missing = [];
 const t = () => copy[lang];
 const panels = () => modes[mode].panels;
 const panelName = id => panels().find(panel=>panel[0]===id)[lang==='ru'?1:2];
+function expressFormId(id) {
+  if (!/^80(?:0[1-9]|10)$/.test(id)) return id;
+  return Number(id)%2 ? '8001' : '8002';
+}
 function belongs(character,type,id) {
   if (type==='elements') return character?.element === id;
-  return character?.[type==='regions' ? 'region' : 'path'] === id;
+  if (type==='regions') return character?.region === id && (id !== 'express' || character.id === expressFormId(character.id));
+  return character?.path === id;
 }
-const characterName = character => character?.[lang] ?? '';
+function characterName(character,language = lang) {
+  const name = character?.[language] ?? '';
+  return mode === 'regions' && (character?.id === '8001' || character?.id === '8002')
+    ? name.split(' · ',1)[0] : name;
+}
 const matchName = value => value.toLocaleLowerCase().normalize('NFKC').replaceAll('ё','е');
 
 function persist() {
@@ -352,7 +362,7 @@ function drawPanel(index, art, icon) {
 function updateStatus() {
   $('download').disabled = !ready || exporting;
   $('status').textContent = actionMessage ? t()[actionMessage] : !ready ? t().loading :
-    missing.length ? t().failed + ' · ' + missing.map(characterName).join(', ') : '';
+    missing.length ? t().failed + ' · ' + missing.map(character=>characterName(character)).join(', ') : '';
   $('progress').textContent = t().selected(panels().filter(([id])=>selection[id]).length,panels().length);
 }
 async function paint() {
@@ -428,7 +438,7 @@ function renderPicker() {
   $('clear').disabled = !selection[active];
   $('upload').disabled = !selection[active];
   const query = matchName($('search').value.trim());
-  const filtered = available.filter(character=>[character.ru,character.en,...character.aliases].some(name=>matchName(name).includes(query)));
+  const filtered = available.filter(character=>[characterName(character,'ru'),characterName(character,'en'),...character.aliases].some(name=>matchName(name).includes(query)));
   filtered.sort((a,b)=>characterName(a).localeCompare(characterName(b),lang));
   const color = panels().find(([id])=>id===active)[3];
   $('choices').replaceChildren(...filtered.map(character=>{
