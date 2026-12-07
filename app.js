@@ -249,6 +249,35 @@ function drawCharacter(image,x,y,scale,width) {
   artContext.putImageData(frame,0,0);
 }
 
+function drawPanelStars(index, x, width, color) {
+  let seed = index + 47;
+  const next = () => {
+    seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  ctx.save();
+  ctx.fillStyle = color;
+  for (let i=0;i<28;i++) {
+    const starX = x + 12 + next() * (width-24);
+    const depth = next() ** 1.65;
+    const starY = layout.top + 13 + depth * (layout.height-26);
+    const radius = 1 + next() * 1.5;
+    ctx.globalAlpha = (.18 + next() * .28) * (1-depth*.55);
+    ctx.beginPath();
+    if (i%8===0) {
+      const arm = radius*2.35;
+      ctx.moveTo(starX,starY-arm);
+      ctx.quadraticCurveTo(starX,starY,starX+arm,starY);
+      ctx.quadraticCurveTo(starX,starY,starX,starY+arm);
+      ctx.quadraticCurveTo(starX,starY,starX-arm,starY);
+      ctx.quadraticCurveTo(starX,starY,starX,starY-arm);
+    } else {
+      ctx.arc(starX,starY,radius,0,Math.PI*2);
+    }
+    ctx.fill();
+  }
+  ctx.restore();
+}
 function drawPanel(index, art, icon) {
   const [id,,, color] = panels()[index];
   const count = panels().length;
@@ -267,6 +296,7 @@ function drawPanel(index, art, icon) {
   ctx.fillStyle = background;
   ctx.fillRect(start,layout.top,width,layout.height);
   ctx.globalAlpha = 1;
+  drawPanelStars(index,start,width,color);
 
   const character = byId.get(selection[id]);
   if (art) {

@@ -1,6 +1,10 @@
 :root{color-scheme:dark;--page:#0a1422;--surface:#142337;--border:#2c405b;--muted:#aabbd0;--ui-accent:#a9ddff;--text:#eef6ff}
 *{box-sizing:border-box}
-body{margin:0;color:var(--text);background:radial-gradient(ellipse at 42% 0%,#1a3557 0,transparent 58rem),var(--page);font:15px/1.5 system-ui,sans-serif}
+body{margin:0;color:var(--text);background:
+  radial-gradient(circle,#9bcdf45c 0 .75px,transparent 1.55px) 13px 10px/139px 113px,
+  radial-gradient(circle,#9bcdf440 0 .5px,transparent 1.2px) 48px 27px/109px 151px,
+  radial-gradient(circle,#d2eaff68 0 1px,transparent 2.2px) 21px 47px/287px 197px,
+  radial-gradient(ellipse at 42% 0%,#1a3557 0,transparent 58rem),var(--page);font:15px/1.5 system-ui,sans-serif}
 .top,main{max-width:1260px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
 .top{display:flex;align-items:center;justify-content:space-between;min-height:78px;border-bottom:1px solid var(--border)}
 .brand{font-size:12px;letter-spacing:.21em;font-weight:750}.brand span{font-size:20px;margin-right:8px;color:var(--ui-accent)}
