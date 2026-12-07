@@ -257,12 +257,12 @@ function drawPanel(index, art, icon) {
   ctx.beginPath();
   ctx.roundRect(start,layout.top,width,layout.height,layout.radius);
   ctx.clip();
-  ctx.fillStyle = '#191921';
+  ctx.fillStyle = '#132136';
   ctx.fillRect(start,layout.top,width,layout.height);
   const background = ctx.createLinearGradient(0,layout.top,0,layout.top+layout.height);
-  background.addColorStop(0,'#1b202c');
+  background.addColorStop(0,'#182b44');
   background.addColorStop(.54,color);
-  background.addColorStop(1,'#181721');
+  background.addColorStop(1,'#102034');
   ctx.globalAlpha = .31;
   ctx.fillStyle = background;
   ctx.fillRect(start,layout.top,width,layout.height);
@@ -274,16 +274,16 @@ function drawPanel(index, art, icon) {
     const [x,y,zoom] = anchor ? [...anchor,.81] : inferCrop(image);
     const [panX,panY,zoomPercent] = adjustment(id);
     const scale = 1080*zoom*1.07*zoomPercent/100/image.naturalHeight;
-    ctx.shadowColor = '#140a2566';
+    ctx.shadowColor = '#080f2266';
     ctx.shadowBlur = 20;
     drawCharacter(image,width*.5+panX-image.naturalWidth*scale*x,
       485+panY-image.naturalHeight*scale*y-layout.top,scale,width);
     ctx.drawImage(artLayer,0,0,width,layout.height,start,layout.top,width,layout.height);
     ctx.shadowBlur = 0;
   } else {
-    ctx.fillStyle = '#100a2680';
+    ctx.fillStyle = '#09162b80';
     ctx.fillRect(start,835,width,245);
-    ctx.fillStyle = '#fff6db';
+    ctx.fillStyle = '#edf6ff';
     ctx.textAlign = 'center';
     ctx.font = '600 26px system-ui';
     ctx.fillText(characterName(character) || panelName(id),start+width/2,946,width-25);
@@ -291,12 +291,13 @@ function drawPanel(index, art, icon) {
     ctx.fillText(character ? t().failed : t().blank,start+width/2,983,width-30);
   }
   const center = start + width/2;
+  const world = mode === 'regions';
   const badgeY = 201;
   if (icon) {
-    const radius = Math.min(60,width*.28);
+    const radius = world ? 28 : Math.min(60,width*.28);
     ctx.beginPath();
     ctx.arc(center,badgeY,radius+8,0,Math.PI*2);
-    ctx.fillStyle = '#100a26cc';
+    ctx.fillStyle = '#09162bdf';
     ctx.fill();
     ctx.strokeStyle = color;
     ctx.lineWidth = 2;
@@ -309,12 +310,12 @@ function drawPanel(index, art, icon) {
   ctx.textAlign = 'center';
   const label = panelName(id);
   const labelWidth = Math.min(width-20,ctx.measureText(label).width+24);
-  const labelY = icon ? badgeY+96 : badgeY;
+  const labelY = icon ? badgeY+(world ? 66 : 96) : badgeY;
   ctx.beginPath();
   ctx.roundRect(center-labelWidth/2,labelY-23,labelWidth,34,11);
-  ctx.fillStyle = '#100a26dd';
+  ctx.fillStyle = '#09162be8';
   ctx.fill();
-  ctx.fillStyle = '#fff6db';
+  ctx.fillStyle = '#edf6ff';
   ctx.fillText(label,center,labelY,labelWidth-14);
   ctx.restore();
 }
@@ -337,13 +338,13 @@ async function paint() {
     return {art,icon,character};
   })).then(results => {
     if (epoch !== paintVersion) return;
-    ctx.fillStyle = '#14131c';
+    ctx.fillStyle = '#0b1524';
     ctx.fillRect(0,0,canvas.width,canvas.height);
     results.forEach(({art,icon},index)=>drawPanel(index,art,icon));
     ctx.save();
     const site = 'https://myakku.github.io/hsr-favorites/';
     ctx.font = '600 23px system-ui';
-    ctx.fillStyle = '#fff5e3';
+    ctx.fillStyle = '#d4eaff';
     ctx.textAlign = 'right';
     ctx.fillText(site,canvas.width-layout.margin,1064);
     ctx.restore();
@@ -475,7 +476,8 @@ function renderModes() {
   }));
 }
 
-function loadBadge([,,,,,src]) {
+function loadBadge([id,,,,,src]) {
+  if (mode === 'regions') src = 'assets/worlds/' + id + '.webp';
   return src ? imageFrom(src).catch(()=>null) : null;
 }
 $('search').addEventListener('input',renderPicker);
