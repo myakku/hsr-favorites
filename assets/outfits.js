@@ -10,7 +10,7 @@ globalThis.HSR_OUTFITS = {
       "frame": [
         0.565,
         0.139,
-        1.42
+        1.31
       ]
     }
   ],
@@ -78,9 +78,9 @@ globalThis.HSR_OUTFITS = {
       "art": "assets/outfits/1150101.png",
       "source": "https://cdn.gachabase.net/hsr/assets/4be30e3c912554c4f36ffb148c9cfb41.png",
       "frame": [
-        0.592,
-        0.518,
-        1.44
+        0.6,
+        0.515,
+        1.28
       ]
     }
   ],
@@ -107,8 +107,8 @@ globalThis.HSR_OUTFITS = {
       "source": "https://cdn.gachabase.net/hsr/assets/44128d83f45f0c28615b49b4ba030e9f.png",
       "frame": [
         0.685,
-        0.385,
-        1.44
+        0.36,
+        1.54
       ]
     }
   ]
