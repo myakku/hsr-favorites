@@ -2,6 +2,7 @@
 
 const modes = globalThis.HSR_MODES;
 const catalog = globalThis.HSR_CATALOG.characters;
+const outfitsByCharacter = globalThis.HSR_OUTFITS ?? {};
 const byId = new Map(catalog.map(character => [character.id, character]));
 const copy = {
   ru:{
@@ -12,6 +13,7 @@ const copy = {
     loading:'Загружаем арты…', failed:'Не загрузился арт', error:'Ошибка создания PNG.',
     readError:'Не удалось открыть изображение. Выбери PNG или WebP.', uploaded:'Свой арт действует до перезагрузки.',
     selected:(n,total)=>'Выбрано ' + n + ' из ' + total, detail:(name,n)=>name + ' · ' + n + ' в каталоге',
+    outfit:'Костюм', original:'Оригинал', customArt:'Загруженное изображение',
     crop:'Настроить кадр', cropX:'Влево / вправо', cropY:'Вверх / вниз', cropZoom:'Масштаб', cropReset:'Вернуть автокадр',
     preview:'Предпросмотр коллажа', regionGuide:'Группировка по сюжетной связи', blank:'СВОБОДНО'
   },
@@ -23,6 +25,7 @@ const copy = {
     loading:'Loading artwork…', failed:'Artwork unavailable', error:'Could not create the PNG.',
     readError:'Could not open the image. Choose a PNG or WebP.', uploaded:'Custom art lasts until you reload.',
     selected:(n,total)=>n + ' of ' + total + ' selected', detail:(name,n)=>name + ' · ' + n + ' in the catalog',
+    outfit:'Outfit', original:'Original', customArt:'Uploaded image',
     crop:'Adjust framing', cropX:'Left / right', cropY:'Up / down', cropZoom:'Zoom', cropReset:'Reset to auto',
     preview:'Collage preview', regionGuide:'Grouped by story affiliation', blank:'EMPTY'
   }
@@ -53,6 +56,8 @@ const selection = Object.fromEntries(Object.entries(modes).flatMap(([type,{panel
 }))); 
 const adjustments = saved?.adjustments && typeof saved.adjustments === 'object' && !Array.isArray(saved.adjustments)
   ? saved.adjustments : {};
+const outfitSelections = saved?.outfitSelections && typeof saved.outfitSelections === 'object' && !Array.isArray(saved.outfitSelections)
+  ? saved.outfitSelections : {};
 const cropInputs = ['crop-x','crop-y','crop-zoom'].map($);
 const autoFrame = [0,0,100];
 const custom = new Map();
@@ -94,10 +99,26 @@ function characterName(character,language = lang) {
 const matchName = value => value.toLocaleLowerCase().normalize('NFKC').replaceAll('ё','е');
 
 function persist() {
-  try { localStorage.setItem(key,JSON.stringify({lang,mode,active,activeByMode,selection,adjustments})); } catch {}
+  try { localStorage.setItem(key,JSON.stringify({lang,mode,active,activeByMode,selection,adjustments,outfitSelections})); } catch {}
 }
-function cropKey(element) {
-  return element + ':' + selection[element];
+function characterKey(panel) {
+  return panel + ':' + selection[panel];
+}
+function selectedOutfit(panel) {
+  return outfitsByCharacter[selection[panel]]?.find(outfit=>outfit.id===outfitSelections[characterKey(panel)]);
+}
+function cropKey(panel) {
+  const variant = custom.has(panel) ? 'custom' : selectedOutfit(panel)?.id;
+  return characterKey(panel) + (variant ? ':' + variant : '');
+}
+function renderOutfitControl() {
+  const outfits = outfitsByCharacter[selection[active]] ?? [];
+  const uploaded = custom.has(active);
+  $('outfit-control').hidden = !outfits.length && !uploaded;
+  $('outfit').replaceChildren(new Option(t().original,''),
+    ...outfits.map(outfit=>new Option(outfit[lang],outfit.id)),
+    ...(uploaded ? [new Option(t().customArt,'custom')] : []));
+  $('outfit').value = uploaded ? 'custom' : selectedOutfit(active)?.id ?? '';
 }
 function adjustment(element) {
   const values = adjustments[cropKey(element)];
@@ -108,9 +129,10 @@ function adjustment(element) {
   });
 }
 function renderCropControls() {
+  renderOutfitControl();
   const character = byId.get(selection[active]);
   $('crop-title').textContent = t().crop + ' · ' + (character ? characterName(character) : panelName(active));
-  $('crop-fields').disabled = !character;
+  $('crop-fields').disabled = !character && !custom.has(active);
   const values = adjustment(active);
   cropInputs.forEach((input,index)=>{input.value=values[index]});
   $('crop-reset').disabled = values.every((value,index)=>value===autoFrame[index]);
@@ -135,11 +157,11 @@ function imageFrom(src) {
   }
   return imageCache.get(src);
 }
-async function resolveArt(character) {
-  for (const src of character.art) {
+async function resolveArt(character,outfit) {
+  for (const src of outfit ? [outfit.art] : character.art) {
     try {
       const image = await imageFrom(src);
-      return {image, anchor:starterFrames[character.id]};
+      return {image, anchor:outfit ? outfit.frame : starterFrames[character.id]};
     } catch {}
   }
   return null;
@@ -314,7 +336,7 @@ function drawPanel(index, art, icon) {
   const character = byId.get(selection[id]);
   if (art) {
     const {image,anchor} = art;
-    const [x,y,zoom] = anchor ? [...anchor,.81] : inferCrop(image);
+    const [x,y,zoom] = anchor ? [anchor[0],anchor[1],anchor[2] ?? .81] : inferCrop(image);
     const [panX,panY,zoomPercent] = adjustment(id);
     const scale = 1080*zoom*1.07*zoomPercent/100/image.naturalHeight;
     ctx.shadowColor = '#080f2266';
@@ -376,7 +398,7 @@ async function paint() {
     const [id] = panel;
     const character = byId.get(selection[id]);
     const [art,icon] = await Promise.all([
-      custom.get(id) ?? (character ? resolveArt(character) : null), loadBadge(panel)
+      custom.get(id) ?? (character ? resolveArt(character,selectedOutfit(id)) : null), loadBadge(panel)
     ]);
     return {art,icon,character};
   })).then(results => {
@@ -485,7 +507,7 @@ function localize() {
   document.documentElement.lang = lang;
   for (const [id,label] of Object.entries({
     subtitle:'subtitle','download-label':'download','picker-title':'picker','search-label':'search',
-    upload:'upload',clear:'clear',legal:'legal',
+    upload:'upload',clear:'clear',legal:'legal','outfit-label':'outfit',
     'crop-x-label':'cropX','crop-y-label':'cropY','crop-zoom-label':'cropZoom','crop-reset':'cropReset'
   })) $(id).textContent=t()[label];
   $('search').placeholder=t().search;
@@ -526,13 +548,24 @@ function loadBadge([id,,,,,src]) {
 $('search').addEventListener('input',renderPicker);
 for (const input of cropInputs) {
   input.addEventListener('input',()=>{
-    if (!selection[active]) return;
+    if (!selection[active] && !custom.has(active)) return;
     adjustments[cropKey(active)] = cropInputs.map(control=>control.valueAsNumber);
     $('crop-reset').disabled = false;
     persist();
     paint();
   });
 }
+$('outfit').onchange=()=>{
+  const value = $('outfit').value;
+  if (value === 'custom') return;
+  custom.delete(active);
+  if (value) outfitSelections[characterKey(active)] = value;
+  else delete outfitSelections[characterKey(active)];
+  actionMessage = '';
+  persist();
+  renderCropControls();
+  paint();
+};
 $('crop-reset').onclick=()=>{
   delete adjustments[cropKey(active)];
   persist();
@@ -556,14 +589,16 @@ $('file').onchange=async ()=>{
   const id = active;
   const selected = selection[id];
   const uploadMode = mode;
+  const outfit = selectedOutfit(id);
   const url = URL.createObjectURL(file);
   try {
     if (!['image/png','image/webp'].includes(file.type)) throw new Error('Unsupported art');
     const image = await imageFrom(url);
-    if (selection[id]!==selected) return;
+    if (selection[id]!==selected || selectedOutfit(id)!==outfit) return;
     custom.set(id,{image});
     if (uploadMode===mode) {
       actionMessage='uploaded';
+      renderCropControls();
       paint();
     }
   } catch {

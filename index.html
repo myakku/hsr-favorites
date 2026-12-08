@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Собери коллаж из любимых персонажей Honkai: Star Rail.">
 <title>Honkai: Star Rail Favorite Character Maker</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=outfits-1">
 <script defer src="assets/catalog.js"></script>
 <script defer src="assets/modes.js"></script>
-<script defer src="app.js"></script>
+<script defer src="assets/outfits.js"></script>
+<script defer src="app.js?v=outfits-1"></script>
 </head>
 <body>
 <header class="top"><nav class="project-nav" aria-label="Favorites">
@@ -28,6 +29,10 @@
 </section>
 <details class="crop-controls" id="crop-controls" open>
 <summary id="crop-title"></summary>
+<label class="outfit-control" id="outfit-control" hidden>
+<span id="outfit-label"></span>
+<select id="outfit"></select>
+</label>
 <fieldset id="crop-fields">
 <label><span id="crop-x-label"></span><input id="crop-x" type="range" min="-280" max="280" step="4" value="0"></label>
 <label><span id="crop-y-label"></span><input id="crop-y" type="range" min="-320" max="320" step="4" value="0"></label>
