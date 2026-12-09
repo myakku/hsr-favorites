@@ -42,7 +42,10 @@ const layout = {margin:21,gap:12,top:21,height:1010,radius:31};
 const key = 'hsr-favorites-v1';
 let saved;
 try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
-let lang = saved?.lang === 'en' ? 'en' : 'ru';
+const preferredLanguage = navigator.language?.split('-')[0].toLowerCase();
+let lang = saved?.lang === 'ru' || saved?.lang === 'en'
+  ? saved.lang
+  : preferredLanguage === 'ru' ? 'ru' : 'en';
 let mode = Object.hasOwn(modes,saved?.mode) ? saved.mode : 'elements';
 const savedActive = saved?.activeByMode ?? {elements:saved?.active};
 const activeByMode = Object.fromEntries(Object.entries(modes).map(([id,{panels}])=>[
