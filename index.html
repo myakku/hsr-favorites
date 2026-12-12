@@ -6,11 +6,11 @@
 <meta name="description" content="Собери коллаж из любимых персонажей Honkai: Star Rail.">
 <title>Honkai: Star Rail Favorite Character Maker</title>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=outfits-2">
+<link rel="stylesheet" href="style.css?v=names-1">
 <script defer src="assets/catalog.js?v=webp-95"></script>
 <script defer src="assets/modes.js"></script>
 <script defer src="assets/outfits.js?v=webp-95"></script>
-<script defer src="app.js?v=language-1"></script>
+<script defer src="app.js?v=names-1"></script>
 </head>
 <body>
 <header class="top"><nav class="project-nav" aria-label="Favorites">
@@ -24,7 +24,10 @@
 <div><h1>Honkai: Star Rail <em>Favorites</em></h1><p id="subtitle"></p></div>
 <button type="button" id="download" class="primary"><span aria-hidden="true">↓</span> <span id="download-label"></span></button>
 </section>
+<div class="preview-toolbar">
 <nav class="modes" id="modes"></nav>
+<label class="name-toggle"><input id="show-names" type="checkbox" role="switch"><span id="show-names-label"></span></label>
+</div>
 <section class="stage" aria-label="Poster">
 <div class="frame"><canvas id="poster" width="1920" height="1080" role="img"></canvas><div id="preview-controls"></div></div>
 <div class="stage-footer"><span id="progress"></span><span>PNG / 1920 × 1080</span></div>

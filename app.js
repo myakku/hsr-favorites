@@ -13,6 +13,7 @@ const copy = {
     loading:'Загружаем арты…', failed:'Не загрузился арт', error:'Ошибка создания PNG.',
     readError:'Не удалось открыть изображение. Выбери PNG или WebP.', uploaded:'Свой арт действует до перезагрузки.',
     selected:(n,total)=>'Выбрано ' + n + ' из ' + total, detail:(name,n)=>name + ' · ' + n + ' в каталоге',
+    showNames:'Показывать имена персонажей',
     outfit:'Костюм', original:'Оригинал', customArt:'Загруженное изображение',
     crop:'Настроить кадр', cropX:'Влево / вправо', cropY:'Вверх / вниз', cropZoom:'Масштаб', cropReset:'Вернуть автокадр',
     preview:'Предпросмотр коллажа', regionGuide:'Группировка по сюжетной связи', blank:'СВОБОДНО'
@@ -25,6 +26,7 @@ const copy = {
     loading:'Loading artwork…', failed:'Artwork unavailable', error:'Could not create the PNG.',
     readError:'Could not open the image. Choose a PNG or WebP.', uploaded:'Custom art lasts until you reload.',
     selected:(n,total)=>n + ' of ' + total + ' selected', detail:(name,n)=>name + ' · ' + n + ' in the catalog',
+    showNames:'Show character names',
     outfit:'Outfit', original:'Original', customArt:'Uploaded image',
     crop:'Adjust framing', cropX:'Left / right', cropY:'Up / down', cropZoom:'Zoom', cropReset:'Reset to auto',
     preview:'Collage preview', regionGuide:'Grouped by story affiliation', blank:'EMPTY'
@@ -46,6 +48,7 @@ const preferredLanguage = navigator.language?.split('-')[0].toLowerCase();
 let lang = saved?.lang === 'ru' || saved?.lang === 'en'
   ? saved.lang
   : preferredLanguage === 'ru' ? 'ru' : 'en';
+let showNames = saved?.showNames === true;
 let mode = Object.hasOwn(modes,saved?.mode) ? saved.mode : 'elements';
 const savedActive = saved?.activeByMode ?? {elements:saved?.active};
 const activeByMode = Object.fromEntries(Object.entries(modes).map(([id,{panels}])=>[
@@ -113,7 +116,7 @@ function characterName(character,language = lang) {
 const matchName = value => value.toLocaleLowerCase().normalize('NFKC').replaceAll('ё','е');
 
 function persist() {
-  try { localStorage.setItem(key,JSON.stringify({lang,mode,active,activeByMode,selection,adjustments,outfitSelections})); } catch {}
+  try { localStorage.setItem(key,JSON.stringify({lang,mode,active,activeByMode,selection,adjustments,outfitSelections,showNames})); } catch {}
 }
 function characterKey(panel) {
   return panel + ':' + selection[panel];
@@ -327,6 +330,36 @@ function drawPanelStars(index, x, width, color) {
   }
   ctx.restore();
 }
+function drawCharacterName(character,x,width) {
+  const name = characterName(character);
+  if (!name) return;
+  const bottom = layout.top + layout.height;
+  ctx.save();
+  const shade = ctx.createLinearGradient(0,bottom-125,0,bottom);
+  shade.addColorStop(0,'#08142600');
+  shade.addColorStop(1,'#081426cc');
+  ctx.fillStyle=shade;
+  ctx.fillRect(x,bottom-125,width,125);
+  ctx.font='750 28px system-ui';
+  ctx.textAlign='center';
+  ctx.fillStyle='#edf6ff';
+  ctx.shadowColor='#080f22';
+  ctx.shadowBlur=5;
+  const maxWidth=width-22;
+  let lines=[name];
+  if (ctx.measureText(name).width>maxWidth && name.includes(' ')) {
+    const words=name.split(' ');
+    let split=1,best=Infinity;
+    for(let i=1;i<words.length;i++) {
+      const size=Math.max(ctx.measureText(words.slice(0,i).join(' ')).width,ctx.measureText(words.slice(i).join(' ')).width);
+      if(size<best){best=size;split=i;}
+    }
+    lines=[words.slice(0,split).join(' '),words.slice(split).join(' ')];
+  }
+  lines.forEach((line,i)=>ctx.fillText(line,x+width/2,bottom-27-(lines.length-1-i)*31,maxWidth));
+  ctx.restore();
+}
+
 function drawPanel(index, art, icon) {
   const [id,,, color] = panels()[index];
   const count = panels().length;
@@ -396,6 +429,7 @@ function drawPanel(index, art, icon) {
   ctx.fill();
   ctx.fillStyle = '#edf6ff';
   ctx.fillText(label,center,labelY,labelWidth-14);
+  if (showNames && art && character) drawCharacterName(character,start,width);
   ctx.restore();
 }
 function updateStatus() {
@@ -521,9 +555,10 @@ function localize() {
   document.documentElement.lang = lang;
   for (const [id,label] of Object.entries({
     subtitle:'subtitle','download-label':'download','picker-title':'picker','search-label':'search',
-    upload:'upload',clear:'clear',legal:'legal','outfit-label':'outfit',
+    upload:'upload',clear:'clear',legal:'legal','outfit-label':'outfit','show-names-label':'showNames',
     'crop-x-label':'cropX','crop-y-label':'cropY','crop-zoom-label':'cropZoom','crop-reset':'cropReset'
   })) $(id).textContent=t()[label];
+  $('show-names').checked = showNames;
   $('search').placeholder=t().search;
   $('elements').setAttribute('aria-label',t().categoryLabel);
   renderModes();
@@ -559,6 +594,11 @@ function loadBadge([id,,,,,src]) {
   if (mode === 'regions') src = 'assets/worlds/' + id + '.webp';
   return src ? imageFrom(src).catch(()=>null) : null;
 }
+$('show-names').onchange=()=>{
+  showNames = $('show-names').checked;
+  persist();
+  paint();
+};
 $('search').addEventListener('input',renderPicker);
 for (const input of cropInputs) {
   input.addEventListener('input',()=>{
