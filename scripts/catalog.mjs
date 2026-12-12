@@ -3,6 +3,7 @@ import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {promisify} from 'node:util';
 import {dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {activeArtPath,convertPngs} from './webp-art.mjs';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const run = promisify(execFile);
@@ -53,7 +54,7 @@ const combatOnly = new Set(['1224']);
 const assets = new Map();
 function asset(remote, local) {
   assets.set(local, remote);
-  return local;
+  return activeArtPath(local);
 }
 function combatMode(categories, enLabels, ruLabels, prefix) {
   return categories.map(([id,color,starter]) => [
@@ -105,10 +106,11 @@ async function downloadAssets() {
   }
 }
 await Promise.all(Array.from({length:10}, downloadAssets));
+convertPngs([...assets.keys()]);
 const emit = (file, global, data) => writeFile(file, 'globalThis.' + global + ' = ' + JSON.stringify(data,null,2) + ';\n');
 await Promise.all([
   emit('assets/catalog.js','HSR_CATALOG',{version:'4.7.0',revision,characters}),
   emit('assets/modes.js','HSR_MODES',modes),
-  writeFile('assets/sources.json', JSON.stringify({source,files:Object.fromEntries(assets)},null,2) + '\n')
+  writeFile('assets/sources.json', JSON.stringify({source,files:Object.fromEntries([...assets].map(([local,remote])=>[activeArtPath(local),remote]))},null,2) + '\n')
 ]);
-console.log(characters.length + ' character entries and ' + assets.size + ' verified PNG files.');
+console.log(characters.length + ' character entries and ' + assets.size + ' verified original PNG files; active character WebP assets generated.');

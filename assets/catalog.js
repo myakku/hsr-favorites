@@ -11,10 +11,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Март 7 · Сохранение",
       "aliases": [],
       "art": [
-        "assets/art/1001.png"
+        "assets/art/1001.webp"
       ],
       "icons": [
-        "assets/portraits/1001.png"
+        "assets/portraits/1001.webp"
       ]
     },
     {
@@ -26,10 +26,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Дань Хэн",
       "aliases": [],
       "art": [
-        "assets/art/1002.png"
+        "assets/art/1002.webp"
       ],
       "icons": [
-        "assets/portraits/1002.png"
+        "assets/portraits/1002.webp"
       ]
     },
     {
@@ -41,10 +41,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Химеко",
       "aliases": [],
       "art": [
-        "assets/art/1003.png"
+        "assets/art/1003.webp"
       ],
       "icons": [
-        "assets/portraits/1003.png"
+        "assets/portraits/1003.webp"
       ]
     },
     {
@@ -56,10 +56,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Вельт",
       "aliases": [],
       "art": [
-        "assets/art/1004.png"
+        "assets/art/1004.webp"
       ],
       "icons": [
-        "assets/portraits/1004.png"
+        "assets/portraits/1004.webp"
       ]
     },
     {
@@ -71,10 +71,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Кафка",
       "aliases": [],
       "art": [
-        "assets/art/1005.png"
+        "assets/art/1005.webp"
       ],
       "icons": [
-        "assets/portraits/1005.png"
+        "assets/portraits/1005.webp"
       ]
     },
     {
@@ -86,10 +86,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Серебряный Волк",
       "aliases": [],
       "art": [
-        "assets/art/1006.png"
+        "assets/art/1006.webp"
       ],
       "icons": [
-        "assets/portraits/1006.png"
+        "assets/portraits/1006.webp"
       ]
     },
     {
@@ -101,10 +101,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Арлан",
       "aliases": [],
       "art": [
-        "assets/art/1008.png"
+        "assets/art/1008.webp"
       ],
       "icons": [
-        "assets/portraits/1008.png"
+        "assets/portraits/1008.webp"
       ]
     },
     {
@@ -116,10 +116,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Аста",
       "aliases": [],
       "art": [
-        "assets/art/1009.png"
+        "assets/art/1009.webp"
       ],
       "icons": [
-        "assets/portraits/1009.png"
+        "assets/portraits/1009.webp"
       ]
     },
     {
@@ -131,10 +131,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Герта",
       "aliases": [],
       "art": [
-        "assets/art/1013.png"
+        "assets/art/1013.webp"
       ],
       "icons": [
-        "assets/portraits/1013.png"
+        "assets/portraits/1013.webp"
       ]
     },
     {
@@ -146,10 +146,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Сэйбер",
       "aliases": [],
       "art": [
-        "assets/art/1014.png"
+        "assets/art/1014.webp"
       ],
       "icons": [
-        "assets/portraits/1014.png"
+        "assets/portraits/1014.webp"
       ]
     },
     {
@@ -161,10 +161,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Арчер",
       "aliases": [],
       "art": [
-        "assets/art/1015.png"
+        "assets/art/1015.webp"
       ],
       "icons": [
-        "assets/portraits/1015.png"
+        "assets/portraits/1015.webp"
       ]
     },
     {
@@ -176,10 +176,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Броня",
       "aliases": [],
       "art": [
-        "assets/art/1101.png"
+        "assets/art/1101.webp"
       ],
       "icons": [
-        "assets/portraits/1101.png"
+        "assets/portraits/1101.webp"
       ]
     },
     {
@@ -191,10 +191,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Зеле",
       "aliases": [],
       "art": [
-        "assets/art/1102.png"
+        "assets/art/1102.webp"
       ],
       "icons": [
-        "assets/portraits/1102.png"
+        "assets/portraits/1102.webp"
       ]
     },
     {
@@ -206,10 +206,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Сервал",
       "aliases": [],
       "art": [
-        "assets/art/1103.png"
+        "assets/art/1103.webp"
       ],
       "icons": [
-        "assets/portraits/1103.png"
+        "assets/portraits/1103.webp"
       ]
     },
     {
@@ -221,10 +221,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Гепард",
       "aliases": [],
       "art": [
-        "assets/art/1104.png"
+        "assets/art/1104.webp"
       ],
       "icons": [
-        "assets/portraits/1104.png"
+        "assets/portraits/1104.webp"
       ]
     },
     {
@@ -236,10 +236,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Наташа",
       "aliases": [],
       "art": [
-        "assets/art/1105.png"
+        "assets/art/1105.webp"
       ],
       "icons": [
-        "assets/portraits/1105.png"
+        "assets/portraits/1105.webp"
       ]
     },
     {
@@ -251,10 +251,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Пела",
       "aliases": [],
       "art": [
-        "assets/art/1106.png"
+        "assets/art/1106.webp"
       ],
       "icons": [
-        "assets/portraits/1106.png"
+        "assets/portraits/1106.webp"
       ]
     },
     {
@@ -266,10 +266,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Клара",
       "aliases": [],
       "art": [
-        "assets/art/1107.png"
+        "assets/art/1107.webp"
       ],
       "icons": [
-        "assets/portraits/1107.png"
+        "assets/portraits/1107.webp"
       ]
     },
     {
@@ -281,10 +281,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Сампо",
       "aliases": [],
       "art": [
-        "assets/art/1108.png"
+        "assets/art/1108.webp"
       ],
       "icons": [
-        "assets/portraits/1108.png"
+        "assets/portraits/1108.webp"
       ]
     },
     {
@@ -296,10 +296,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Хук",
       "aliases": [],
       "art": [
-        "assets/art/1109.png"
+        "assets/art/1109.webp"
       ],
       "icons": [
-        "assets/portraits/1109.png"
+        "assets/portraits/1109.webp"
       ]
     },
     {
@@ -311,10 +311,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Рысь",
       "aliases": [],
       "art": [
-        "assets/art/1110.png"
+        "assets/art/1110.webp"
       ],
       "icons": [
-        "assets/portraits/1110.png"
+        "assets/portraits/1110.webp"
       ]
     },
     {
@@ -326,10 +326,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Лука",
       "aliases": [],
       "art": [
-        "assets/art/1111.png"
+        "assets/art/1111.webp"
       ],
       "icons": [
-        "assets/portraits/1111.png"
+        "assets/portraits/1111.webp"
       ]
     },
     {
@@ -341,10 +341,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Топаз и Счетовод",
       "aliases": [],
       "art": [
-        "assets/art/1112.png"
+        "assets/art/1112.webp"
       ],
       "icons": [
-        "assets/portraits/1112.png"
+        "assets/portraits/1112.webp"
       ]
     },
     {
@@ -356,10 +356,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Цинцюэ",
       "aliases": [],
       "art": [
-        "assets/art/1201.png"
+        "assets/art/1201.webp"
       ],
       "icons": [
-        "assets/portraits/1201.png"
+        "assets/portraits/1201.webp"
       ]
     },
     {
@@ -371,10 +371,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Тинъюнь",
       "aliases": [],
       "art": [
-        "assets/art/1202.png"
+        "assets/art/1202.webp"
       ],
       "icons": [
-        "assets/portraits/1202.png"
+        "assets/portraits/1202.webp"
       ]
     },
     {
@@ -386,10 +386,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Лоча",
       "aliases": [],
       "art": [
-        "assets/art/1203.png"
+        "assets/art/1203.webp"
       ],
       "icons": [
-        "assets/portraits/1203.png"
+        "assets/portraits/1203.webp"
       ]
     },
     {
@@ -401,10 +401,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Цзин Юань",
       "aliases": [],
       "art": [
-        "assets/art/1204.png"
+        "assets/art/1204.webp"
       ],
       "icons": [
-        "assets/portraits/1204.png"
+        "assets/portraits/1204.webp"
       ]
     },
     {
@@ -416,10 +416,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Блэйд",
       "aliases": [],
       "art": [
-        "assets/art/1205.png"
+        "assets/art/1205.webp"
       ],
       "icons": [
-        "assets/portraits/1205.png"
+        "assets/portraits/1205.webp"
       ]
     },
     {
@@ -431,10 +431,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Сушан",
       "aliases": [],
       "art": [
-        "assets/art/1206.png"
+        "assets/art/1206.webp"
       ],
       "icons": [
-        "assets/portraits/1206.png"
+        "assets/portraits/1206.webp"
       ]
     },
     {
@@ -446,10 +446,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Юйкун",
       "aliases": [],
       "art": [
-        "assets/art/1207.png"
+        "assets/art/1207.webp"
       ],
       "icons": [
-        "assets/portraits/1207.png"
+        "assets/portraits/1207.webp"
       ]
     },
     {
@@ -461,10 +461,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Фу Сюань",
       "aliases": [],
       "art": [
-        "assets/art/1208.png"
+        "assets/art/1208.webp"
       ],
       "icons": [
-        "assets/portraits/1208.png"
+        "assets/portraits/1208.webp"
       ]
     },
     {
@@ -476,10 +476,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Яньцин",
       "aliases": [],
       "art": [
-        "assets/art/1209.png"
+        "assets/art/1209.webp"
       ],
       "icons": [
-        "assets/portraits/1209.png"
+        "assets/portraits/1209.webp"
       ]
     },
     {
@@ -491,10 +491,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Гуйнайфэнь",
       "aliases": [],
       "art": [
-        "assets/art/1210.png"
+        "assets/art/1210.webp"
       ],
       "icons": [
-        "assets/portraits/1210.png"
+        "assets/portraits/1210.webp"
       ]
     },
     {
@@ -506,10 +506,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Байлу",
       "aliases": [],
       "art": [
-        "assets/art/1211.png"
+        "assets/art/1211.webp"
       ],
       "icons": [
-        "assets/portraits/1211.png"
+        "assets/portraits/1211.webp"
       ]
     },
     {
@@ -521,10 +521,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Цзинлю",
       "aliases": [],
       "art": [
-        "assets/art/1212.png"
+        "assets/art/1212.webp"
       ],
       "icons": [
-        "assets/portraits/1212.png"
+        "assets/portraits/1212.webp"
       ]
     },
     {
@@ -536,10 +536,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Дань Хэн: Пожиратель Луны",
       "aliases": [],
       "art": [
-        "assets/art/1213.png"
+        "assets/art/1213.webp"
       ],
       "icons": [
-        "assets/portraits/1213.png"
+        "assets/portraits/1213.webp"
       ]
     },
     {
@@ -551,10 +551,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Сюэи",
       "aliases": [],
       "art": [
-        "assets/art/1214.png"
+        "assets/art/1214.webp"
       ],
       "icons": [
-        "assets/portraits/1214.png"
+        "assets/portraits/1214.webp"
       ]
     },
     {
@@ -566,10 +566,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Ханья",
       "aliases": [],
       "art": [
-        "assets/art/1215.png"
+        "assets/art/1215.webp"
       ],
       "icons": [
-        "assets/portraits/1215.png"
+        "assets/portraits/1215.webp"
       ]
     },
     {
@@ -581,10 +581,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Хохо",
       "aliases": [],
       "art": [
-        "assets/art/1217.png"
+        "assets/art/1217.webp"
       ],
       "icons": [
-        "assets/portraits/1217.png"
+        "assets/portraits/1217.webp"
       ]
     },
     {
@@ -596,10 +596,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Цзяоцю",
       "aliases": [],
       "art": [
-        "assets/art/1218.png"
+        "assets/art/1218.webp"
       ],
       "icons": [
-        "assets/portraits/1218.png"
+        "assets/portraits/1218.webp"
       ]
     },
     {
@@ -611,10 +611,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Фэйсяо",
       "aliases": [],
       "art": [
-        "assets/art/1220.png"
+        "assets/art/1220.webp"
       ],
       "icons": [
-        "assets/portraits/1220.png"
+        "assets/portraits/1220.webp"
       ]
     },
     {
@@ -626,10 +626,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Юньли",
       "aliases": [],
       "art": [
-        "assets/art/1221.png"
+        "assets/art/1221.webp"
       ],
       "icons": [
-        "assets/portraits/1221.png"
+        "assets/portraits/1221.webp"
       ]
     },
     {
@@ -641,10 +641,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Линша",
       "aliases": [],
       "art": [
-        "assets/art/1222.png"
+        "assets/art/1222.webp"
       ],
       "icons": [
-        "assets/portraits/1222.png"
+        "assets/portraits/1222.webp"
       ]
     },
     {
@@ -656,10 +656,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Моцзэ",
       "aliases": [],
       "art": [
-        "assets/art/1223.png"
+        "assets/art/1223.webp"
       ],
       "icons": [
-        "assets/portraits/1223.png"
+        "assets/portraits/1223.webp"
       ]
     },
     {
@@ -671,10 +671,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Март 7 · Охота",
       "aliases": [],
       "art": [
-        "assets/art/1224.png"
+        "assets/art/1224.webp"
       ],
       "icons": [
-        "assets/portraits/1224.png"
+        "assets/portraits/1224.webp"
       ]
     },
     {
@@ -689,10 +689,10 @@ globalThis.HSR_CATALOG = {
         "Тинъюнь"
       ],
       "art": [
-        "assets/art/1225.png"
+        "assets/art/1225.webp"
       ],
       "icons": [
-        "assets/portraits/1225.png"
+        "assets/portraits/1225.webp"
       ]
     },
     {
@@ -704,10 +704,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Галлахер",
       "aliases": [],
       "art": [
-        "assets/art/1301.png"
+        "assets/art/1301.webp"
       ],
       "icons": [
-        "assets/portraits/1301.png"
+        "assets/portraits/1301.webp"
       ]
     },
     {
@@ -719,10 +719,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Аргенти",
       "aliases": [],
       "art": [
-        "assets/art/1302.png"
+        "assets/art/1302.webp"
       ],
       "icons": [
-        "assets/portraits/1302.png"
+        "assets/portraits/1302.webp"
       ]
     },
     {
@@ -734,10 +734,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Жуань Мэй",
       "aliases": [],
       "art": [
-        "assets/art/1303.png"
+        "assets/art/1303.webp"
       ],
       "icons": [
-        "assets/portraits/1303.png"
+        "assets/portraits/1303.webp"
       ]
     },
     {
@@ -749,10 +749,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Авантюрин",
       "aliases": [],
       "art": [
-        "assets/art/1304.png"
+        "assets/art/1304.webp"
       ],
       "icons": [
-        "assets/portraits/1304.png"
+        "assets/portraits/1304.webp"
       ]
     },
     {
@@ -764,10 +764,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Доктор Рацио",
       "aliases": [],
       "art": [
-        "assets/art/1305.png"
+        "assets/art/1305.webp"
       ],
       "icons": [
-        "assets/portraits/1305.png"
+        "assets/portraits/1305.webp"
       ]
     },
     {
@@ -779,10 +779,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Искорка",
       "aliases": [],
       "art": [
-        "assets/art/1306.png"
+        "assets/art/1306.webp"
       ],
       "icons": [
-        "assets/portraits/1306.png"
+        "assets/portraits/1306.webp"
       ]
     },
     {
@@ -794,10 +794,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Чёрный Лебедь",
       "aliases": [],
       "art": [
-        "assets/art/1307.png"
+        "assets/art/1307.webp"
       ],
       "icons": [
-        "assets/portraits/1307.png"
+        "assets/portraits/1307.webp"
       ]
     },
     {
@@ -809,10 +809,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Ахерон",
       "aliases": [],
       "art": [
-        "assets/art/1308.png"
+        "assets/art/1308.webp"
       ],
       "icons": [
-        "assets/portraits/1308.png"
+        "assets/portraits/1308.webp"
       ]
     },
     {
@@ -824,10 +824,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Зарянка",
       "aliases": [],
       "art": [
-        "assets/art/1309.png"
+        "assets/art/1309.webp"
       ],
       "icons": [
-        "assets/portraits/1309.png"
+        "assets/portraits/1309.webp"
       ]
     },
     {
@@ -839,10 +839,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Светлячок",
       "aliases": [],
       "art": [
-        "assets/art/1310.png"
+        "assets/art/1310.webp"
       ],
       "icons": [
-        "assets/portraits/1310.png"
+        "assets/portraits/1310.webp"
       ]
     },
     {
@@ -854,10 +854,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Миша",
       "aliases": [],
       "art": [
-        "assets/art/1312.png"
+        "assets/art/1312.webp"
       ],
       "icons": [
-        "assets/portraits/1312.png"
+        "assets/portraits/1312.webp"
       ]
     },
     {
@@ -872,10 +872,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Воскресенье",
       "aliases": [],
       "art": [
-        "assets/art/1313.png"
+        "assets/art/1313.webp"
       ],
       "icons": [
-        "assets/portraits/1313.png"
+        "assets/portraits/1313.webp"
       ]
     },
     {
@@ -887,10 +887,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Яшма",
       "aliases": [],
       "art": [
-        "assets/art/1314.png"
+        "assets/art/1314.webp"
       ],
       "icons": [
-        "assets/portraits/1314.png"
+        "assets/portraits/1314.webp"
       ]
     },
     {
@@ -902,10 +902,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Бутхилл",
       "aliases": [],
       "art": [
-        "assets/art/1315.png"
+        "assets/art/1315.webp"
       ],
       "icons": [
-        "assets/portraits/1315.png"
+        "assets/portraits/1315.webp"
       ]
     },
     {
@@ -917,10 +917,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Раппа",
       "aliases": [],
       "art": [
-        "assets/art/1317.png"
+        "assets/art/1317.webp"
       ],
       "icons": [
-        "assets/portraits/1317.png"
+        "assets/portraits/1317.webp"
       ]
     },
     {
@@ -932,10 +932,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Георгина",
       "aliases": [],
       "art": [
-        "assets/art/1321.png"
+        "assets/art/1321.webp"
       ],
       "icons": [
-        "assets/portraits/1321.png"
+        "assets/portraits/1321.webp"
       ]
     },
     {
@@ -947,10 +947,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Великая Герта",
       "aliases": [],
       "art": [
-        "assets/art/1401.png"
+        "assets/art/1401.webp"
       ],
       "icons": [
-        "assets/portraits/1401.png"
+        "assets/portraits/1401.webp"
       ]
     },
     {
@@ -962,10 +962,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Аглая",
       "aliases": [],
       "art": [
-        "assets/art/1402.png"
+        "assets/art/1402.webp"
       ],
       "icons": [
-        "assets/portraits/1402.png"
+        "assets/portraits/1402.webp"
       ]
     },
     {
@@ -977,10 +977,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Трибби",
       "aliases": [],
       "art": [
-        "assets/art/1403.png"
+        "assets/art/1403.webp"
       ],
       "icons": [
-        "assets/portraits/1403.png"
+        "assets/portraits/1403.webp"
       ]
     },
     {
@@ -992,10 +992,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Мидей",
       "aliases": [],
       "art": [
-        "assets/art/1404.png"
+        "assets/art/1404.webp"
       ],
       "icons": [
-        "assets/portraits/1404.png"
+        "assets/portraits/1404.webp"
       ]
     },
     {
@@ -1007,10 +1007,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Анакса",
       "aliases": [],
       "art": [
-        "assets/art/1405.png"
+        "assets/art/1405.webp"
       ],
       "icons": [
-        "assets/portraits/1405.png"
+        "assets/portraits/1405.webp"
       ]
     },
     {
@@ -1022,10 +1022,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Цифер",
       "aliases": [],
       "art": [
-        "assets/art/1406.png"
+        "assets/art/1406.webp"
       ],
       "icons": [
-        "assets/portraits/1406.png"
+        "assets/portraits/1406.webp"
       ]
     },
     {
@@ -1037,10 +1037,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Кастория",
       "aliases": [],
       "art": [
-        "assets/art/1407.png"
+        "assets/art/1407.webp"
       ],
       "icons": [
-        "assets/portraits/1407.png"
+        "assets/portraits/1407.webp"
       ]
     },
     {
@@ -1052,10 +1052,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Фаенон",
       "aliases": [],
       "art": [
-        "assets/art/1408.png"
+        "assets/art/1408.webp"
       ],
       "icons": [
-        "assets/portraits/1408.png"
+        "assets/portraits/1408.webp"
       ]
     },
     {
@@ -1067,10 +1067,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Гиацина",
       "aliases": [],
       "art": [
-        "assets/art/1409.png"
+        "assets/art/1409.webp"
       ],
       "icons": [
-        "assets/portraits/1409.png"
+        "assets/portraits/1409.webp"
       ]
     },
     {
@@ -1082,10 +1082,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Гисиленса",
       "aliases": [],
       "art": [
-        "assets/art/1410.png"
+        "assets/art/1410.webp"
       ],
       "icons": [
-        "assets/portraits/1410.png"
+        "assets/portraits/1410.webp"
       ]
     },
     {
@@ -1097,10 +1097,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Керидра",
       "aliases": [],
       "art": [
-        "assets/art/1412.png"
+        "assets/art/1412.webp"
       ],
       "icons": [
-        "assets/portraits/1412.png"
+        "assets/portraits/1412.webp"
       ]
     },
     {
@@ -1115,10 +1115,10 @@ globalThis.HSR_CATALOG = {
         "Март 7"
       ],
       "art": [
-        "assets/art/1413.png"
+        "assets/art/1413.webp"
       ],
       "icons": [
-        "assets/portraits/1413.png"
+        "assets/portraits/1413.webp"
       ]
     },
     {
@@ -1130,10 +1130,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Дань Хэн: Освободитель Пустошей",
       "aliases": [],
       "art": [
-        "assets/art/1414.png"
+        "assets/art/1414.webp"
       ],
       "icons": [
-        "assets/portraits/1414.png"
+        "assets/portraits/1414.webp"
       ]
     },
     {
@@ -1145,10 +1145,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Кирена",
       "aliases": [],
       "art": [
-        "assets/art/1415.png"
+        "assets/art/1415.webp"
       ],
       "icons": [
-        "assets/portraits/1415.png"
+        "assets/portraits/1415.webp"
       ]
     },
     {
@@ -1163,10 +1163,10 @@ globalThis.HSR_CATALOG = {
         "Искорка"
       ],
       "art": [
-        "assets/art/1501.png"
+        "assets/art/1501.webp"
       ],
       "icons": [
-        "assets/portraits/1501.png"
+        "assets/portraits/1501.webp"
       ]
     },
     {
@@ -1178,10 +1178,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Яо Гуан",
       "aliases": [],
       "art": [
-        "assets/art/1502.png"
+        "assets/art/1502.webp"
       ],
       "icons": [
-        "assets/portraits/1502.png"
+        "assets/portraits/1502.webp"
       ]
     },
     {
@@ -1193,10 +1193,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Жемчуг",
       "aliases": [],
       "art": [
-        "assets/art/1503.png"
+        "assets/art/1503.webp"
       ],
       "icons": [
-        "assets/portraits/1503.png"
+        "assets/portraits/1503.webp"
       ]
     },
     {
@@ -1208,10 +1208,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Эшвейл",
       "aliases": [],
       "art": [
-        "assets/art/1504.png"
+        "assets/art/1504.webp"
       ],
       "icons": [
-        "assets/portraits/1504.png"
+        "assets/portraits/1504.webp"
       ]
     },
     {
@@ -1223,10 +1223,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Эванесса",
       "aliases": [],
       "art": [
-        "assets/art/1505.png"
+        "assets/art/1505.webp"
       ],
       "icons": [
-        "assets/portraits/1505.png"
+        "assets/portraits/1505.webp"
       ]
     },
     {
@@ -1238,10 +1238,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Серебряный Волк ур. 999",
       "aliases": [],
       "art": [
-        "assets/art/1506.png"
+        "assets/art/1506.webp"
       ],
       "icons": [
-        "assets/portraits/1506.png"
+        "assets/portraits/1506.webp"
       ]
     },
     {
@@ -1253,10 +1253,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Мортенакс Блэйд",
       "aliases": [],
       "art": [
-        "assets/art/1507.png"
+        "assets/art/1507.webp"
       ],
       "icons": [
-        "assets/portraits/1507.png"
+        "assets/portraits/1507.webp"
       ]
     },
     {
@@ -1268,10 +1268,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Рин Тосака",
       "aliases": [],
       "art": [
-        "assets/art/1508.png"
+        "assets/art/1508.webp"
       ],
       "icons": [
-        "assets/portraits/1508.png"
+        "assets/portraits/1508.webp"
       ]
     },
     {
@@ -1283,10 +1283,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Гильгамеш",
       "aliases": [],
       "art": [
-        "assets/art/1509.png"
+        "assets/art/1509.webp"
       ],
       "icons": [
-        "assets/portraits/1509.png"
+        "assets/portraits/1509.webp"
       ]
     },
     {
@@ -1298,10 +1298,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Химеко: Нова",
       "aliases": [],
       "art": [
-        "assets/art/1510.png"
+        "assets/art/1510.webp"
       ],
       "icons": [
-        "assets/portraits/1510.png"
+        "assets/portraits/1510.webp"
       ]
     },
     {
@@ -1313,10 +1313,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Эон ★ Аха",
       "aliases": [],
       "art": [
-        "assets/art/1511.png"
+        "assets/art/1511.webp"
       ],
       "icons": [
-        "assets/portraits/1511.png"
+        "assets/portraits/1511.webp"
       ]
     },
     {
@@ -1328,10 +1328,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Зарянка: Яснопея",
       "aliases": [],
       "art": [
-        "assets/art/1512.png"
+        "assets/art/1512.webp"
       ],
       "icons": [
-        "assets/portraits/1512.png"
+        "assets/portraits/1512.webp"
       ]
     },
     {
@@ -1343,10 +1343,10 @@ globalThis.HSR_CATALOG = {
       "ru": "Авантюрин: Прибой",
       "aliases": [],
       "art": [
-        "assets/art/1513.png"
+        "assets/art/1513.webp"
       ],
       "icons": [
-        "assets/portraits/1513.png"
+        "assets/portraits/1513.webp"
       ]
     },
     {
@@ -1362,10 +1362,10 @@ globalThis.HSR_CATALOG = {
         "Первопроходица"
       ],
       "art": [
-        "assets/art/8001.png"
+        "assets/art/8001.webp"
       ],
       "icons": [
-        "assets/portraits/8001.png"
+        "assets/portraits/8001.webp"
       ]
     },
     {
@@ -1381,10 +1381,10 @@ globalThis.HSR_CATALOG = {
         "Первопроходица"
       ],
       "art": [
-        "assets/art/8002.png"
+        "assets/art/8002.webp"
       ],
       "icons": [
-        "assets/portraits/8002.png"
+        "assets/portraits/8002.webp"
       ]
     },
     {
@@ -1400,10 +1400,10 @@ globalThis.HSR_CATALOG = {
         "Первопроходица"
       ],
       "art": [
-        "assets/art/8003.png"
+        "assets/art/8003.webp"
       ],
       "icons": [
-        "assets/portraits/8003.png"
+        "assets/portraits/8003.webp"
       ]
     },
     {
@@ -1419,10 +1419,10 @@ globalThis.HSR_CATALOG = {
         "Первопроходица"
       ],
       "art": [
-        "assets/art/8004.png"
+        "assets/art/8004.webp"
       ],
       "icons": [
-        "assets/portraits/8004.png"
+        "assets/portraits/8004.webp"
       ]
     },
     {
@@ -1438,10 +1438,10 @@ globalThis.HSR_CATALOG = {
         "Первопроходица"
       ],
       "art": [
-        "assets/art/8005.png"
+        "assets/art/8005.webp"
       ],
       "icons": [
-        "assets/portraits/8005.png"
+        "assets/portraits/8005.webp"
       ]
     },
     {
@@ -1457,10 +1457,10 @@ globalThis.HSR_CATALOG = {
         "Первопроходица"
       ],
       "art": [
-        "assets/art/8006.png"
+        "assets/art/8006.webp"
       ],
       "icons": [
-        "assets/portraits/8006.png"
+        "assets/portraits/8006.webp"
       ]
     },
     {
@@ -1476,10 +1476,10 @@ globalThis.HSR_CATALOG = {
         "Первопроходица"
       ],
       "art": [
-        "assets/art/8007.png"
+        "assets/art/8007.webp"
       ],
       "icons": [
-        "assets/portraits/8007.png"
+        "assets/portraits/8007.webp"
       ]
     },
     {
@@ -1495,10 +1495,10 @@ globalThis.HSR_CATALOG = {
         "Первопроходица"
       ],
       "art": [
-        "assets/art/8008.png"
+        "assets/art/8008.webp"
       ],
       "icons": [
-        "assets/portraits/8008.png"
+        "assets/portraits/8008.webp"
       ]
     },
     {
@@ -1514,10 +1514,10 @@ globalThis.HSR_CATALOG = {
         "Первопроходица"
       ],
       "art": [
-        "assets/art/8009.png"
+        "assets/art/8009.webp"
       ],
       "icons": [
-        "assets/portraits/8009.png"
+        "assets/portraits/8009.webp"
       ]
     },
     {
@@ -1533,10 +1533,10 @@ globalThis.HSR_CATALOG = {
         "Первопроходица"
       ],
       "art": [
-        "assets/art/8010.png"
+        "assets/art/8010.webp"
       ],
       "icons": [
-        "assets/portraits/8010.png"
+        "assets/portraits/8010.webp"
       ]
     }
   ]
