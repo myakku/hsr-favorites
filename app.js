@@ -35,6 +35,8 @@ const copy = {
 const $ = id => document.getElementById(id);
 const canvas = $('poster');
 const ctx = canvas.getContext('2d');
+const cardFont = new FontFace('Jost', 'url(assets/fonts/Jost.ttf)', {weight:'100 900'});
+const cardFontReady = cardFont.load().then(font=>document.fonts.add(font)).catch(()=>null);
 const artLayer = document.createElement('canvas');
 artLayer.width = canvas.width;
 artLayer.height = canvas.height;
@@ -340,7 +342,7 @@ function drawCharacterName(character,x,width) {
   shade.addColorStop(1,'#081426cc');
   ctx.fillStyle=shade;
   ctx.fillRect(x,bottom-125,width,125);
-  ctx.font='750 28px system-ui';
+  ctx.font='750 28px Jost, system-ui';
   ctx.textAlign='center';
   ctx.fillStyle='#edf6ff';
   ctx.shadowColor='#080f22';
@@ -419,7 +421,7 @@ function drawPanel(index, art, icon) {
     ctx.drawImage(icon,center-w/2,badgeY-h/2,w,h);
   }
   if (mode !== 'elements' || !icon) {
-    ctx.font = '650 22px system-ui';
+    ctx.font = '650 22px Jost, system-ui';
     ctx.textAlign = 'center';
     const label = panelName(id);
     const labelWidth = Math.min(width-20,ctx.measureText(label).width+24);
@@ -444,6 +446,8 @@ async function paint() {
   const epoch = ++paintVersion;
   ready = false;
   updateStatus();
+  await cardFontReady;
+  if (epoch !== paintVersion) return;
   await Promise.all(panels().map(async panel => {
     const [id] = panel;
     const character = byId.get(selection[id]);
