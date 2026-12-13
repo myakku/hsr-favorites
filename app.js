@@ -418,17 +418,19 @@ function drawPanel(index, art, icon) {
     const w=icon.naturalWidth*scale, h=icon.naturalHeight*scale;
     ctx.drawImage(icon,center-w/2,badgeY-h/2,w,h);
   }
-  ctx.font = '650 22px system-ui';
-  ctx.textAlign = 'center';
-  const label = panelName(id);
-  const labelWidth = Math.min(width-20,ctx.measureText(label).width+24);
-  const labelY = icon ? badgeY+(world ? 66 : 96) : badgeY;
-  ctx.beginPath();
-  ctx.roundRect(center-labelWidth/2,labelY-23,labelWidth,34,11);
-  ctx.fillStyle = '#09162be8';
-  ctx.fill();
-  ctx.fillStyle = '#edf6ff';
-  ctx.fillText(label,center,labelY,labelWidth-14);
+  if (mode !== 'elements' || !icon) {
+    ctx.font = '650 22px system-ui';
+    ctx.textAlign = 'center';
+    const label = panelName(id);
+    const labelWidth = Math.min(width-20,ctx.measureText(label).width+24);
+    const labelY = icon ? badgeY+(world ? 66 : 96) : badgeY;
+    ctx.beginPath();
+    ctx.roundRect(center-labelWidth/2,labelY-23,labelWidth,34,11);
+    ctx.fillStyle = '#09162be8';
+    ctx.fill();
+    ctx.fillStyle = '#edf6ff';
+    ctx.fillText(label,center,labelY,labelWidth-14);
+  }
   if (showNames && art && character) drawCharacterName(character,start,width);
   ctx.restore();
 }
