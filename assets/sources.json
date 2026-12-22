@@ -214,6 +214,10 @@
     "assets/art/8009.webp": "image/character_preview/8009.png",
     "assets/portraits/8009.webp": "icon/character/8009.png",
     "assets/art/8010.webp": "image/character_preview/8010.png",
-    "assets/portraits/8010.webp": "icon/character/8010.png"
+    "assets/portraits/8010.webp": "icon/character/8010.png",
+    "assets/art/1514.webp": "https://cdn.gachabase.net/hsr/assets/b6630831011ddc01b175aff98a3c4f48.png",
+    "assets/portraits/1514.webp": "https://cdn.gachabase.net/hsr/assets/ac8b25ec99a6790fbe48a1282a3e7bdd.png",
+    "assets/art/1515.webp": "https://cdn.gachabase.net/hsr/assets/5ebb24c5af224b6ca2828c1eb2f7844b.png",
+    "assets/portraits/1515.webp": "https://cdn.gachabase.net/hsr/assets/b2e25a3498ff343cfe11749bb1250f97.png"
   }
 }

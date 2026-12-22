@@ -1538,6 +1538,39 @@ globalThis.HSR_CATALOG = {
       "icons": [
         "assets/portraits/8010.webp"
       ]
+    },
+    {
+      "id": "1514",
+      "element": "Ice",
+      "path": "Warrior",
+      "region": "cosmos",
+      "en": "Ellen",
+      "ru": "Эллен",
+      "aliases": [
+        "Ellen Joe",
+        "Эллен Джо"
+      ],
+      "art": [
+        "assets/art/1514.webp"
+      ],
+      "icons": [
+        "assets/portraits/1514.webp"
+      ]
+    },
+    {
+      "id": "1515",
+      "element": "Quantum",
+      "path": "Shaman",
+      "region": "cosmos",
+      "en": "Astra Yao",
+      "ru": "Астра Яо",
+      "aliases": [],
+      "art": [
+        "assets/art/1515.webp"
+      ],
+      "icons": [
+        "assets/portraits/1515.webp"
+      ]
     }
   ]
 };

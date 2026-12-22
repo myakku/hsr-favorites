@@ -11,7 +11,7 @@ const revision = '03907e798b46f9eb109a1f882055cdf49ce3d374';
 const source = 'https://raw.githubusercontent.com/Mar-7th/StarRailRes/' + revision + '/';
 async function download(remote, local) {
   await run('curl', ['--fail', '--location', '--silent', '--show-error', '--retry', '2',
-    '--max-time', '20', '--output', local, source + remote]);
+    '--max-time', '20', '--output', local, new URL(remote,source).href]);
 }
 async function index(lang, name) {
   const {stdout} = await run('curl', ['-fLsS', '--retry', '2', '--max-time', '20', source + 'index_new/' + lang + '/' + name + '.json']);
@@ -89,6 +89,20 @@ const characters = Object.values(en).map(raw => {
     icons:[asset(icon,'assets/portraits/' + id + '.png')]
   };
 });
+
+// Announced 4.8 guests. Merge into the pinned release index once available.
+const previewCharacters = [
+  {"id":"1514","element":"Ice","path":"Warrior","region":"cosmos","en":"Ellen","ru":"Эллен","aliases":["Ellen Joe","Эллен Джо"],"artSource":"https://cdn.gachabase.net/hsr/assets/b6630831011ddc01b175aff98a3c4f48.png","iconSource":"https://cdn.gachabase.net/hsr/assets/ac8b25ec99a6790fbe48a1282a3e7bdd.png"},
+  {"id":"1515","element":"Quantum","path":"Shaman","region":"cosmos","en":"Astra Yao","ru":"Астра Яо","aliases":[],"artSource":"https://cdn.gachabase.net/hsr/assets/5ebb24c5af224b6ca2828c1eb2f7844b.png","iconSource":"https://cdn.gachabase.net/hsr/assets/b2e25a3498ff343cfe11749bb1250f97.png"},
+];
+for (const {artSource, iconSource, ...character} of previewCharacters) {
+  if (en[character.id]) throw new Error("Move released character into worlds: " + character.id);
+  characters.push({
+    ...character,
+    art:[asset(artSource,'assets/art/' + character.id + '.png')],
+    icons:[asset(iconSource,'assets/portraits/' + character.id + '.png')]
+  });
+}
 
 const names = [...assets];
 let next = 0;
